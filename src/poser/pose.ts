@@ -519,6 +519,36 @@ export const POSE_PRESETS: {
       "relaxed",
     ),
   },
+  {
+    id: "twist",
+    name: "Supine twist",
+    rotation: { x: -90, z: 0 },
+    plant: true,
+    pose: P({
+      // Shoulders stay on the floor: the torso counter-twists against the
+      // legs, so the twist reads in the spine instead of rolling the body.
+      spine: { x: -3, y: -16, z: 0 },
+      abdomen: { x: -3, y: -16, z: 0 },
+      chest: { x: -2, y: -12, z: 0 },
+      // Head turns away from the dropped knees.
+      neck: { x: 0, y: -16, z: 0 },
+      head: { x: 0, y: -28, z: 0 },
+      // Arms rest on the floor beside the body, elbows soft.
+      "upperArm.L": { x: 0, y: 6, z: -76 },
+      "upperArm.R": { x: 0, y: -6, z: 76 },
+      "lowerArm.L": { x: 0, y: -14, z: 0 },
+      "lowerArm.R": { x: 0, y: 14, z: 0 },
+      // Thighs flex up, then swing together to the figure's left (positive
+      // Z on both thighs moves both feet toward +X). Knees fold so the
+      // shins settle back along the floor.
+      "upperLeg.L": { x: -55, y: 0, z: 46 },
+      "upperLeg.R": { x: -50, y: 0, z: 42 },
+      "lowerLeg.L": { x: 100, y: 0, z: 0 },
+      "lowerLeg.R": { x: 100, y: 0, z: 0 },
+      "foot.L": { x: 20, y: 0, z: 0 },
+      "foot.R": { x: 20, y: 0, z: 0 },
+    }),
+  },
 ];
 
 export function poseById(id: string): Pose | undefined {
